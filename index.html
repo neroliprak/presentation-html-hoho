@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ho Ho Holy Shit! · Présentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=IBM+Plex+Mono&display=swap">
+<style>
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url(fonts/pixelify-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root {
+  --ink: #12224c;      /* le bleu nuit des titres */
+  --text: #1c1c22;
+  --muted: #6b6f7b;
+  --red: #e0103f;
+  --gold: #f2b705;
+  --cyan: #12b5d6;
+  --green: #2f9e4f;
+  --pixel: "Pixelify Sans", ui-monospace, monospace;
+  --sans: "Lexend", "Avenir Next", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #fff; overflow: hidden; }
+body { font-family: var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+/* Une scène fixe en 1920 × 1080, mise à l'échelle de la fenêtre */
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; background: #fff; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
+.slide.active { opacity: 1; visibility: visible; }
+
+/* Typographie */
+h1, h2, .pixel { font-family: var(--pixel); font-weight: 700; color: var(--ink); letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
+h1 { font-size: 96px; }
+h2 { font-size: 46px; margin-top: 22px; }
+p, li { font-size: 30px; line-height: 1.5; font-weight: 300; }
+.lead { font-size: 34px; line-height: 1.5; font-weight: 300; max-width: 620px; }
+.small { font-size: 22px; color: var(--muted); font-weight: 300; line-height: 1.4; }
+strong, b { font-weight: 500; }
+ul { list-style: none; }
+img { display: block; }
+.pix { image-rendering: pixelated; }
+
+/* Mise en page : toujours la même marge, rien d'autre */
+.pad { position: absolute; inset: 120px 140px; }
+.col { display: flex; flex-direction: column; }
+.row { display: flex; }
+.num { position: absolute; right: 140px; bottom: 56px; font-family: var(--pixel); font-size: 22px; color: #c5c8d2; }
+.title-block { position: absolute; left: 140px; top: 120px; }
+
+/* Slides plein écran (couverture, fin) */
+.full img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dark .num { color: rgba(255,255,255,.35); }
+
+/* Listes en tirets fins, pas de puces */
+.list { font-size: 30px; }
+.list li { font-size: inherit; padding-left: 34px; position: relative; margin-bottom: 18px; }
+.list li::before { content: ""; position: absolute; left: 0; top: .78em; width: 16px; height: 2px; background: var(--ink); }
+
+/* Pied de navigation */
+#hint { position: fixed; left: 24px; bottom: 16px; font: 13px var(--sans); color: #b8bcc6; }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1 · Couverture -->
+<section class="slide full dark">
+  <img class="bg" src="img/cover-full.png" alt="Ho Ho Holy Shit! Le Père Noël affalé sur un toit enneigé, à côté de la cheminée">
+</section>
+
+<!-- 2 · Le pitch (la slide de référence) -->
+<section class="slide">
+  <div class="title-block" style="top:380px;z-index:2">
+    <h1>Le pitch</h1>
+    <p class="lead" style="margin-top:44px;max-width:520px">Un Père Noël en burn-out, ivre, se contorsionne pour passer dans des cheminées trop étroites.</p>
+  </div>
+  <img src="img/pere-noel-pitch.png" alt="Le Père Noël, sa bouteille et sa cigarette" style="position:absolute;right:-170px;bottom:0;height:1080px">
+</section>
+
+<!-- 3 · La chute -->
+<section class="slide">
+  <div class="title-block" style="top:auto;bottom:120px">
+    <h1>La chute</h1>
+  </div>
+  <img src="img/cheminee.png" alt="L'intérieur de la cheminée en briques" style="position:absolute;left:560px;top:0;height:1080px">
+  <div class="col" style="position:absolute;right:0;top:0;bottom:0;width:640px;justify-content:space-between">
+    <img src="img/pose-1.png" alt="" style="width:100%;height:340px;object-fit:cover">
+    <img src="img/pose-2.png" alt="" style="width:100%;height:340px;object-fit:cover">
+    <img src="img/pose-3.png" alt="" style="width:100%;height:340px;object-fit:cover">
+  </div>
+</section>
+
+<!-- 4 · L'Alcoolystick -->
+<section class="slide">
+  <div class="title-block">
+    <h1>L'Alcoolystick</h1>
+  </div>
+  <img src="img/boite.png" alt="La boîte de l'Alcoolystick, avec la barre de baby-foot" style="position:absolute;right:120px;bottom:90px;width:1440px">
+  <img src="img/bras.png" alt="" style="position:absolute;left:0;top:0;height:1080px">
+</section>
+
+<!-- 5 · À vous de jouer -->
+<section class="slide full dark" style="background:#0b1230">
+  <img class="bg" src="img/toit-nuit.png" alt="" style="opacity:.28">
+  <div class="pad col" style="justify-content:center;align-items:center">
+    <h1 style="color:#ffd84a;font-size:150px">À vous de jouer !</h1>
+  </div>
+</section>
+
+<!-- 6 · L'Alcoolystick, c'est quoi -->
+<section class="slide">
+  <div class="title-block">
+    <div class="pixel" style="font-size:34px;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:4px">Baby-tool</div>
+    <h1 style="margin-top:14px">L'Alcoolystick</h1>
+    <p class="small" style="margin-top:28px;font-size:26px">Fabriqué par les M1 · une barre de baby-foot + un capteur de souris</p>
+  </div>
+  <div style="position:absolute;left:140px;bottom:130px;display:grid;grid-template-columns:200px 1fr;row-gap:22px;align-items:baseline">
+    <span class="pixel" style="font-size:40px">Alcool</span><span class="small" style="font-size:26px">il carbure au whisky</span>
+    <span class="pixel" style="font-size:40px">Cool</span><span class="small" style="font-size:26px">lunettes de soleil sur le nez</span>
+    <span class="pixel" style="font-size:40px">Stick</span><span class="small" style="font-size:26px">la barre de baby-foot</span>
+    <span class="pixel" style="font-size:40px">Acolyte</span><span class="small" style="font-size:26px">il l'aide à tenir debout</span>
+  </div>
+  <div style="position:absolute;right:0;top:0;bottom:0;width:900px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr;gap:12px">
+    <img src="img/proto-1.png" alt="Le premier prototype de la boîte" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/croquis.png" alt="Le croquis de la boîte" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/boite.png" alt="La boîte finale" style="grid-column:1/3;width:100%;height:100%;object-fit:cover">
+  </div>
+</section>
+
+<!-- 7 · Un geste d'ivrogne -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Un geste d'ivrogne</h1>
+    <p class="lead" style="margin-top:36px;max-width:900px">La barre file dans un tube, comme lui dans la cheminée.</p>
+  </div>
+  <div class="row" style="position:absolute;left:140px;right:140px;bottom:130px;justify-content:space-around">
+    <div class="col" style="align-items:center;gap:30px">
+      <img class="pix" src="img/icone-tourner.png" alt="Tourner" style="width:380px">
+      <div class="pixel" style="font-size:44px">Tourner</div>
+      <p class="small" style="font-size:28px;margin-top:-14px">il pivote</p>
+    </div>
+    <div class="col" style="align-items:center;gap:30px">
+      <img class="pix" src="img/icone-pousser.png" alt="Enfoncer ou tirer" style="width:380px">
+      <div class="pixel" style="font-size:44px">Enfoncer / tirer</div>
+      <p class="small" style="font-size:28px;margin-top:-14px">il rétrécit, il grandit</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Le gameplay · mécanique -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Le gameplay</h1>
+    <h2>Mécanique</h2>
+  </div>
+  <img src="img/gameplay.png" alt="Le Père Noël en chute dans la cheminée" style="position:absolute;right:140px;top:120px;width:940px">
+  <img src="img/posemii.png" alt="Référence : Pose Mii (Wii Play)" style="position:absolute;left:140px;top:420px;width:300px">
+  <p class="small" style="position:absolute;left:140px;top:740px;font-size:20px">Réf. : Pose Mii (Wii Play)</p>
+  <div class="row" style="position:absolute;right:140px;bottom:100px;width:940px;justify-content:space-between">
+    <div class="row" style="gap:20px;align-items:center"><img class="pix" src="img/icone-tourner.png" alt="" style="width:110px"><span class="pixel" style="font-size:26px;text-transform:none;white-space:nowrap">Pivoter</span></div>
+    <div class="row" style="gap:20px;align-items:center"><img class="pix" src="img/icone-pousser.png" alt="" style="width:110px"><span class="pixel" style="font-size:26px;text-transform:none;white-space:nowrap">Changer de taille</span></div>
+    <div class="row" style="gap:20px;align-items:center"><img class="pix" src="img/icone-joystick.png" alt="" style="width:110px"><span class="pixel" style="font-size:26px;text-transform:none;white-space:nowrap">Attraper</span></div>
+  </div>
+</section>
+
+<!-- 9 · Le gameplay · bonus -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Les bonus</h1>
+  </div>
+  <div style="position:absolute;left:140px;right:140px;top:270px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px">
+    <div class="col">
+      <div class="row" style="align-items:center;gap:10px"><img src="img/obj-cookie.png" alt="Le cookie" style="height:210px;margin-left:-60px"><div><div class="pixel" style="font-size:36px">Cookie</div><p style="color:#c08a00;font-weight:400;font-size:28px">+200 points</p></div></div>
+      <img src="img/12-cookie-plus-200-et-mur-percute.jpg" alt="" style="width:100%;margin-top:60px">
+    </div>
+    <div class="col">
+      <div class="row" style="align-items:center;gap:10px"><img src="img/obj-shot.png" alt="Le shot" style="height:210px;margin-left:-60px"><div><div class="pixel" style="font-size:36px">Shot</div><p style="color:var(--cyan);font-weight:400;font-size:28px">+5 secondes</p></div></div>
+      <img src="img/09-shot-plus-5-secondes.jpg" alt="" style="width:100%;margin-top:60px">
+    </div>
+    <div class="col">
+      <div class="row" style="align-items:center;gap:10px"><img src="img/obj-bottle.png" alt="La bouteille de whisky" style="height:210px;margin-left:-60px"><div><div class="pixel" style="font-size:36px">Whisky</div><p style="color:var(--green);font-weight:400;font-size:28px">+1 vie</p></div></div>
+      <img src="img/10-bouteille-ramassee.jpg" alt="" style="width:100%;margin-top:60px">
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Moodboard -->
+<section class="slide">
+  <div class="title-block" style="top:auto;bottom:120px">
+    <h1 style="font-size:80px">Mood<br>board</h1>
+  </div>
+  <img src="img/moodboard.png" alt="Le moodboard : films, jeux et références" style="position:absolute;right:0;top:0;width:1420px;height:1080px;object-fit:cover;object-position:left center">
+</section>
+
+<!-- 11 · DA -->
+<section class="slide">
+  <div class="title-block">
+    <h1>DA</h1>
+    <div style="margin-top:70px" class="col">
+      <div class="pixel" style="font-size:34px;text-transform:none">1. Fond sombre, néons</div>
+      <div class="pixel" style="font-size:34px;text-transform:none;margin-top:30px">2. Une couleur par rôle</div>
+      <div class="pixel" style="font-size:34px;text-transform:none;margin-top:30px">3. Rétro mais lisible</div>
+    </div>
+    <div class="row" style="margin-top:70px;gap:14px">
+      <div style="width:64px;height:64px;background:#0f1a3a" title="Nuit"></div>
+      <div style="width:64px;height:64px;background:#d9262b" title="Noël"></div>
+      <div style="width:64px;height:64px;background:#f5c518" title="Or : points"></div>
+      <div style="width:64px;height:64px;background:#fbf1df;outline:1px solid #e6dcc8" title="Crème"></div>
+      <div style="width:64px;height:64px;background:#38e8ff" title="Cyan : temps"></div>
+      <div style="width:64px;height:64px;background:#24493a" title="Sapin"></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:0;top:0;bottom:0;width:1140px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px">
+    <img src="img/da-1.png" alt="Les néons dans la nuit" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/da-2.png" alt="Le personnage, sur son toit" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/da-3.png" alt="Le HUD" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/da-4.png" alt="Le salon de fin" style="width:100%;height:100%;object-fit:cover">
+  </div>
+</section>
+
+<!-- 12 · Interface -->
+<section class="slide">
+  <div class="title-block" style="z-index:2">
+    <h1>Interface</h1>
+  </div>
+  <img src="img/07-max-combo-flammes.jpg" alt="Le HUD en jeu : score, temps, vie et « Excellent! »" style="position:absolute;left:140px;right:140px;top:250px;width:1640px;height:700px;object-fit:cover">
+  <div class="row" style="position:absolute;left:140px;bottom:60px;gap:60px">
+    <span class="small" style="font-size:24px">Assets définitifs</span>
+    <span class="small" style="font-size:24px">Rendu PS1 + bloom</span>
+    <span class="small" style="font-size:24px">Juiciness</span>
+  </div>
+</section>
+
+<!-- 13 · Exemple de juiciness -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Juiciness</h1>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:260px;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <img src="img/01-note-ca-passe-good.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/02-note-excellent.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/03-note-holy-shit-perfect.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/04-combo-x2.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/06-combo-x4.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+    <img src="img/07-max-combo-flammes.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+  </div>
+</section>
+
+<!-- 14 · Son -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Son</h1>
+  </div>
+  <img src="img/audacity-capture.png" alt="Le projet de la musique dans Audacity" style="position:absolute;right:0;top:120px;width:1180px">
+  <div style="position:absolute;left:140px;right:140px;bottom:110px;display:grid;grid-template-columns:1.4fr 1fr 0.8fr 1fr;gap:60px;align-items:end">
+    <div><p class="small" style="font-size:22px">Bruitages</p><div class="row" style="gap:40px;align-items:center;margin-top:18px"><img src="img/logo-freesound.png" alt="Freesound" style="height:56px"><img src="img/logo-pixabay.png" alt="Pixabay" style="height:40px"></div></div>
+    <div><p class="small" style="font-size:22px">Voix</p><div style="margin-top:14px;font:600 44px var(--sans);letter-spacing:-.01em;line-height:56px">IIElevenLabs</div></div>
+    <div><p class="small" style="font-size:22px">Musique</p><img src="img/logo-audacity.png" alt="Audacity" style="height:64px;margin-top:14px"></div>
+    <div><p class="small" style="font-size:22px">Dans le jeu</p><div class="row" style="gap:16px;align-items:center;margin-top:14px"><img src="img/logo-howler.png" alt="" style="height:64px"><span style="font:500 36px var(--sans)">Howler.js</span></div></div>
+  </div>
+</section>
+
+<!-- 15 · Techno et organisation du code -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Notre techno</h1>
+  </div>
+  <div class="row" style="position:absolute;left:140px;right:140px;top:330px;justify-content:space-between">
+    <div class="col" style="align-items:center;gap:18px"><img src="img/logo-three.png" alt="" style="height:170px"><span class="small" style="color:var(--text);font-size:24px">three.js</span></div>
+    <div class="col" style="align-items:center;gap:18px"><img src="img/logo-howler2.png" alt="" style="height:170px"><span class="small" style="color:var(--text);font-size:24px">Howler.js</span></div>
+    <div class="col" style="align-items:center;gap:18px"><img src="img/logo-gsap.png" alt="" style="height:170px"><span class="small" style="color:var(--text);font-size:24px">GSAP</span></div>
+    <div class="col" style="align-items:center;gap:18px"><img src="img/logo-webgl.png" alt="" style="height:170px"><span class="small" style="color:var(--text);font-size:24px">WebGL</span></div>
+  </div>
+  <div style="position:absolute;left:140px;bottom:120px;font:400 30px/1.6 'IBM Plex Mono', monospace;color:var(--ink)">Experience<br>GameScene<br>GameManager<br>SoundManager</div>
+  <div class="row" style="position:absolute;left:700px;bottom:130px;align-items:flex-end;gap:70px">
+    <div style="position:relative"><img src="img/couronne.png" alt="" style="position:absolute;left:30px;top:-110px;height:100px"><span class="pixel" style="font-size:96px;color:var(--red);text-transform:none">Vanilla</span></div>
+    <span class="pixel" style="font-size:52px;color:var(--muted)">vs</span>
+    <span class="pixel" style="font-size:60px;color:#c5c8d2;text-transform:none">React Three Fiber</span>
+  </div>
+</section>
+
+<!-- 16 · Notre expérience et la borne -->
+<section class="slide">
+  <div class="title-block">
+    <h1>La borne</h1>
+    <p style="margin-top:30px;font:400 28px 'IBM Plex Mono', monospace;color:var(--ink)">Axis.getAlternativeController("babyfoot")</p>
+  </div>
+  <img src="img/gameplay.png" alt="" style="position:absolute;left:0;top:300px;width:950px;height:520px;object-fit:cover">
+  <img src="img/boite.png" alt="" style="position:absolute;right:0;top:300px;width:958px;height:520px;object-fit:cover">
+  <div class="row" style="position:absolute;left:140px;right:140px;bottom:90px;justify-content:space-between;align-items:baseline;font:500 30px var(--sans)">
+    <span>Alcoolystick</span><span class="small" style="font-size:30px">→</span>
+    <span>Arduino</span><span class="small" style="font-size:30px">→</span>
+    <span>USB</span><span class="small" style="font-size:30px">→</span>
+    <span>Borne Axis</span><span class="small" style="font-size:30px">→</span>
+    <span style="color:var(--red)">Notre jeu</span>
+  </div>
+</section>
+
+<!-- 17 · Notre organisation -->
+<section class="slide">
+  <div class="title-block">
+    <h1>Notre organisation</h1>
+  </div>
+  <div style="position:absolute;left:140px;right:140px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:60px">
+    <div><div class="pixel" style="font-size:40px;text-transform:none">Néroli</div><p class="small" style="font-size:26px;margin-top:18px">Son<br>Assets 3D<br>Borne Axis<br>Objets à ramasser</p></div>
+    <div><div class="pixel" style="font-size:40px;text-transform:none">Axel</div><p class="small" style="font-size:26px;margin-top:18px">Rendu pixel et courbe<br>Animations du Père Noël<br>Effets de vitesse<br>HUD et messages</p></div>
+    <div><div class="pixel" style="font-size:40px;text-transform:none">Daria</div><p class="small" style="font-size:26px;margin-top:18px">Structure du code<br>Cheminée et murs<br>Lumière et bloom<br>Score, menu, résultats</p></div>
+    <div><div class="pixel" style="font-size:40px;text-transform:none">M1</div><p class="small" style="font-size:26px;margin-top:18px">L'Alcoolystick<br>La carte Arduino</p></div>
+  </div>
+  <div class="row" style="position:absolute;left:140px;right:140px;bottom:130px;gap:100px">
+    <div><div class="pixel" style="font-size:30px;text-transform:none">GitHub</div><p class="small" style="font-size:24px;margin-top:10px">une branche par fonctionnalité</p></div>
+    <div><div class="pixel" style="font-size:30px;text-transform:none">Chaque matin</div><p class="small" style="font-size:24px;margin-top:10px">un point d'équipe et une démo</p></div>
+    <div><div class="pixel" style="font-size:30px;text-transform:none">Ensemble</div><p class="small" style="font-size:24px;margin-top:10px">l'interface, le calcul du score</p></div>
+  </div>
+</section>
+
+</div>
+<div id="hint">← → pour naviguer · F pour le plein écran</div>
+
+<script>
+const deck = document.getElementById("deck");
+const slides = [...document.querySelectorAll(".slide")];
+let current = 0;
+
+// Numéro de page, sauf sur la couverture
+slides.forEach((slide, i) => {
+  if (i === 0) return;
+  const n = document.createElement("div");
+  n.className = "num";
+  n.textContent = String(i + 1).padStart(2, "0");
+  slide.appendChild(n);
+});
+
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle("active", j === current));
+  history.replaceState(null, "", "#" + (current + 1));
+}
+
+// La scène 1920 × 1080 remplit la fenêtre sans se déformer
+function fit() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  deck.style.transform = `translate(-50%, -50%) scale(${scale})`;
+}
+
+addEventListener("resize", fit);
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "ArrowDown", " ", "PageDown", "Enter"].includes(e.key)) show(current + 1);
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) show(current - 1);
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else return;
+  e.preventDefault();
+});
+addEventListener("click", (e) => show(current + (e.clientX < innerWidth / 3 ? -1 : 1)));
+
+fit();
+show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
